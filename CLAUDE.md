@@ -9,8 +9,18 @@ Small Android app (Java): tap an animal picture to hear its sound. English and H
 
 ## Plan and status
 1. Modernize the code and fix bugs: done on branch `modernize`.
-2. Install on the owner's phone (Galaxy S25 Ultra, Android 17): free debug build installed and runs; owner testing.
+2. Install on the owner's phone (Galaxy S25 Ultra, Android 17): free debug build installed; launch, page layout and names checked, no crashes.
 3. Release to Google Play: not started.
+
+## Where we stopped (2026-12-07)
+**Next: replace the owl picture.** `res/drawable-nodpi/owl.jpg` appears to show an eagle (probably a short-toed snake eagle).
+- Owner's requirement: the new picture must be free for anyone to use for anything. Use CC0 or public domain only, from Wikimedia Commons, and record the source page and licence in the repo.
+- Not changed yet. A Commons API search filtered to CC0/public domain returns candidates (for example `File:Tawny owl in rain.jpg`, `File:Eagle Owl Portrait.jpg`, listed as CC0, not yet viewed). Check by eye that it is clearly an owl, in landscape, then reinstall and confirm with the owner.
+- The scripts need UTF-8 output on this PC (`python -X utf8`).
+
+**Still for the owner to test on the phone:** every sound, swiping both ways, menu (Settings, About, Rank Us), double back to exit, sound stopping on app switch.
+
+**Asked the owner, no answer yet (step 3):** is there a Play Console developer account (personal or organization), and is the app already listed?
 
 `master` still holds the 2016 version.
 
