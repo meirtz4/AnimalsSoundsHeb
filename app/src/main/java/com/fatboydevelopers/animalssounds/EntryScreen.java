@@ -36,7 +36,7 @@ public class EntryScreen extends AppCompatActivity {
 
     @Override
     protected void onStop() {
-        mSoundPlayer.stop();
+        mSoundPlayer.stopAll();
         super.onStop();
     }
 

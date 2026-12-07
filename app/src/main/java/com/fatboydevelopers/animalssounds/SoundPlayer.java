@@ -2,26 +2,37 @@ package com.fatboydevelopers.animalssounds;
 
 import android.content.Context;
 import android.media.MediaPlayer;
+import android.util.SparseArray;
 
-/** Plays one sound at a time and releases the player when it is done. */
+/**
+ * Plays animal sounds. Different animals can sound together; an animal that is already sounding
+ * is left to finish. Each player is released when its sound ends.
+ */
 class SoundPlayer {
 
-    private MediaPlayer mPlayer;
+    /** The players that are sounding now, by sound resource. */
+    private final SparseArray<MediaPlayer> mPlayers = new SparseArray<>();
 
     void play(Context context, int soundResource) {
-        stop();
-        mPlayer = MediaPlayer.create(context, soundResource);
-        if (mPlayer == null) {
+        if (mPlayers.get(soundResource) != null) {
             return;
         }
-        mPlayer.setOnCompletionListener(player -> stop());
-        mPlayer.start();
+        MediaPlayer player = MediaPlayer.create(context, soundResource);
+        if (player == null) {
+            return;
+        }
+        mPlayers.put(soundResource, player);
+        player.setOnCompletionListener(finished -> {
+            finished.release();
+            mPlayers.remove(soundResource);
+        });
+        player.start();
     }
 
-    void stop() {
-        if (mPlayer != null) {
-            mPlayer.release();
-            mPlayer = null;
+    void stopAll() {
+        for (int i = 0; i < mPlayers.size(); i++) {
+            mPlayers.valueAt(i).release();
         }
+        mPlayers.clear();
     }
 }
