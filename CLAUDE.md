@@ -14,7 +14,7 @@ Small Android app (Java): tap an animal picture to hear its sound. English and H
 3. Release to Google Play: not started.
 
 ## Where we stopped (2026-12-07)
-Owl picture replaced with a CC0 photo. New media must be CC0 or public domain, and be listed in `IMAGE_SOURCES.md`.
+Owl picture replaced with a CC0 photo. That build, with overlapping sounds restored, is installed on the phone (2026-12-07); owner to confirm both. New media must be CC0 or public domain, and be listed in `IMAGE_SOURCES.md`.
 
 **Still for the owner to test on the phone:** every sound, swiping both ways, menu (Settings, About, Rank Us), double back to exit, sound stopping on app switch.
 
