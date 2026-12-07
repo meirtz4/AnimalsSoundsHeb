@@ -4,6 +4,7 @@ Small Android app (Java): tap an animal picture to hear its sound. English and H
 
 ## Working agreement
 - Commit and push after every change.
+- Do not run commands that delete files (the owner rejects them). Work in a new folder instead of clearing one.
 - Keep this file up to date, so a new session can start from it.
 - Do not add features that the app did not already have.
 
@@ -13,12 +14,7 @@ Small Android app (Java): tap an animal picture to hear its sound. English and H
 3. Release to Google Play: not started.
 
 ## Where we stopped (2026-12-07)
-**To check on the phone:** overlapping sounds were restored after the last install, so reinstall first.
-
-**Next: replace the owl picture.** `res/drawable-nodpi/owl.jpg` appears to show an eagle (probably a short-toed snake eagle).
-- Owner's requirement: the new picture must be free for anyone to use for anything. Use CC0 or public domain only, from Wikimedia Commons, and record the source page and licence in the repo.
-- Not changed yet. A Commons API search filtered to CC0/public domain returns candidates (for example `File:Tawny owl in rain.jpg`, `File:Eagle Owl Portrait.jpg`, listed as CC0, not yet viewed). Check by eye that it is clearly an owl, in landscape, then reinstall and confirm with the owner.
-- The scripts need UTF-8 output on this PC (`python -X utf8`).
+Owl picture replaced with a CC0 photo. New media must be CC0 or public domain, and be listed in `IMAGE_SOURCES.md`.
 
 **Still for the owner to test on the phone:** every sound, swiping both ways, menu (Settings, About, Rank Us), double back to exit, sound stopping on app switch.
 
