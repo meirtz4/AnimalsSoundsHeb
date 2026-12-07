@@ -14,6 +14,7 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
+import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewpager2.adapter.FragmentStateAdapter;
 import androidx.viewpager2.widget.ViewPager2;
 
@@ -80,7 +81,16 @@ public class EntryScreen extends AppCompatActivity {
         if (pager.getCurrentItem() == 0) {
             pager.setCurrentItem(CircularPagerAdapter.START_PAGE, false);
         }
-        pager.getChildAt(0).setOverScrollMode(View.OVER_SCROLL_NEVER);
+        RecyclerView pages = (RecyclerView) pager.getChildAt(0);
+        pages.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        // A change of width (system bars, camera cutout, rotation) can leave the pager between
+        // two pages, so line it up with the current page again.
+        pager.addOnLayoutChangeListener((view, left, top, right, bottom,
+                                         oldLeft, oldTop, oldRight, oldBottom) -> {
+            if (right - left != oldRight - oldLeft) {
+                view.post(() -> pages.scrollToPosition(pager.getCurrentItem()));
+            }
+        });
     }
 
     private void setUpDoubleBackToExit() {

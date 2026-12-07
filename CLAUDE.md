@@ -8,8 +8,8 @@ Small Android app (Java): tap an animal picture to hear its sound. English and H
 - Do not add features that the app did not already have.
 
 ## Plan and status
-1. Modernize the code and fix bugs: done on branch `modernize`, builds and passes lint; not yet tried on a device.
-2. Install on the owner's phone (Galaxy S25 Ultra): waiting for USB debugging.
+1. Modernize the code and fix bugs: done on branch `modernize`.
+2. Install on the owner's phone (Galaxy S25 Ultra, Android 17): free debug build installed and runs; owner testing.
 3. Release to Google Play: not started.
 
 `master` still holds the 2016 version.
@@ -38,6 +38,7 @@ C:/Users/meirt/android-dev/sdk/platform-tools/adb.exe install -r app/build/outpu
 - AGP 9.5.3, Gradle 9.9.3, compileSdk 37, targetSdk 36, minSdk 23.
 - Flavors `free` and `premium`: different application IDs (`...animalssounds.free` / `.premium`).
 - No automated tests.
+- `EntryScreen` re-aligns the pager when its width changes; without that, insets left it between two pages on the S25.
 
 ## Release notes for step 3
 - Signing reads `keystore.properties` in the repo root (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`). Neither it nor any keystore is committed. Without it, release builds are unsigned.
