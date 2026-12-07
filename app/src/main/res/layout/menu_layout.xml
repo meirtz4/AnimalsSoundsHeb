@@ -2,7 +2,8 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:screenOrientation="landscape">
+    android:baselineAligned="false"
+>
 
     <LinearLayout
         android:orientation="vertical"
@@ -12,12 +13,12 @@
 
         <Button
             android:layout_width="match_parent"
-            android:layout_height="fill_parent"
+            android:layout_height="match_parent"
             android:id="@+id/menu_button_settings"
             android:background="#56ebeb"
             android:text="@string/menu_settings"
             android:textStyle="bold"
-            android:textSize="32dp"
+            android:textSize="32sp"
             android:textColor="#000"
             android:layout_weight="1"/>
 
@@ -48,7 +49,7 @@
             android:id="@+id/menu_button_about"
             android:text="@string/menu_about"
             android:textStyle="bold"
-            android:textSize="32dp"
+            android:textSize="32sp"
             android:background="#677eee"
             android:layout_weight="1"/>
     </LinearLayout>
@@ -65,7 +66,7 @@
             android:id="@+id/menu_button_store"
             android:text="@string/menu_premium"
             android:textStyle="bold"
-            android:textSize="32dp"
+            android:textSize="32sp"
 
             android:background="#aa5656"
             android:layout_weight="1.0"/>

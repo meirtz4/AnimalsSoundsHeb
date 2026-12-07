@@ -1,11 +1,17 @@
-.gradle
-/local.properties
-/.idea/workspace.xml
-/.idea/libraries
+.gradle/
+.idea/
+*.iml
+build/
+captures/
+local.properties
 .DS_Store
-/build
-/captures
-app/animalssounds.keystore
+
+# Signing material
+*.keystore
+*.jks
+keystore.properties
+
+# Source pictures kept locally
 app/src/main/res/drawable/dontknow
 app/src/main/res/drawable/yossi
 app/src/main/res/drawable/noa

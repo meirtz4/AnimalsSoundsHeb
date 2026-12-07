@@ -2,7 +2,8 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:screenOrientation="landscape">
+    android:baselineAligned="false"
+>
 
     <LinearLayout
         android:orientation="vertical"
@@ -13,11 +14,11 @@
         <Button
             style="@style/shadoweffect"
             android:layout_width="match_parent"
-            android:layout_height="fill_parent"
+            android:layout_height="match_parent"
             android:id="@+id/animal_button_top_left"
-            android:gravity="bottom"
+            android:gravity="bottom|center_horizontal"
             android:textAlignment="center"
-            android:textSize="30dp"
+            android:textSize="30sp"
             android:textAllCaps="false"
             android:layout_weight="1"/>
 
@@ -26,9 +27,9 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:id="@+id/animal_button_bottom_left"
-            android:gravity="bottom"
+            android:gravity="bottom|center_horizontal"
             android:textAlignment="center"
-            android:textSize="30dp"
+            android:textSize="30sp"
             android:textAllCaps="false"
             android:layout_weight="1"/>
     </LinearLayout>
@@ -44,9 +45,9 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:id="@+id/animal_button_top_middle"
-            android:gravity="bottom"
+            android:gravity="bottom|center_horizontal"
             android:textAlignment="center"
-            android:textSize="30dp"
+            android:textSize="30sp"
             android:textAllCaps="false"
             android:layout_weight="1"/>
 
@@ -55,9 +56,9 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:id="@+id/animal_button_bottom_middle"
-            android:gravity="bottom"
+            android:gravity="bottom|center_horizontal"
             android:textAlignment="center"
-            android:textSize="30dp"
+            android:textSize="30sp"
             android:textAllCaps="false"
             android:layout_weight="1"/>
     </LinearLayout>
@@ -73,9 +74,9 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:id="@+id/animal_button_top_right"
-            android:gravity="bottom"
+            android:gravity="bottom|center_horizontal"
             android:textAlignment="center"
-            android:textSize="30dp"
+            android:textSize="30sp"
             android:textAllCaps="false"
             android:layout_weight="1"/>
 
@@ -84,9 +85,9 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:id="@+id/animal_button_bottom_right"
-            android:gravity="bottom"
+            android:gravity="bottom|center_horizontal"
             android:textAlignment="center"
-            android:textSize="30dp"
+            android:textSize="30sp"
             android:textAllCaps="false"
             android:layout_weight="1"/>
     </LinearLayout>

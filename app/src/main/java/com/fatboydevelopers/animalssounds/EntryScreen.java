@@ -1,72 +1,125 @@
 package com.fatboydevelopers.animalssounds;
 
-import android.content.Context;
-import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.support.v4.view.ViewPager;
-import android.support.v7.app.AppCompatActivity;
-import android.view.WindowManager;
+import android.os.SystemClock;
+import android.view.View;
 
-import com.tobishiba.circularviewpager.library.BaseCircularViewPagerAdapter;
-import com.tobishiba.circularviewpager.library.CircularViewPagerHandler;
-
-import java.util.ArrayList;
-import java.util.List;
+import androidx.activity.OnBackPressedCallback;
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentActivity;
+import androidx.viewpager2.adapter.FragmentStateAdapter;
+import androidx.viewpager2.widget.ViewPager2;
 
 public class EntryScreen extends AppCompatActivity {
 
+    private static final long DOUBLE_BACK_MILLIS = 1000;
 
-    private long BackButtonFirstClick = 0;
+    private final SoundPlayer mSoundPlayer = new SoundPlayer();
+    private long mFirstBackPress = -DOUBLE_BACK_MILLIS;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_entry_screen);
-
-        getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN,
-                WindowManager.LayoutParams.FLAG_FULLSCREEN);
-        SetViewPager();
+        setUpFullScreen();
+        setUpViewPager();
+        setUpDoubleBackToExit();
     }
 
     @Override
-    public void onBackPressed() {
-        if (System.currentTimeMillis() - BackButtonFirstClick < 1000){
-            finish();
-            System.exit(0);
+    protected void onStop() {
+        mSoundPlayer.stop();
+        super.onStop();
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus) {
+            hideStatusBar();
         }
-        BackButtonFirstClick = System.currentTimeMillis();
     }
 
-    public void SetViewPager(){
-        ViewPager vpPager = (ViewPager) findViewById(R.id.vpPager);
-        List<String> strings = new ArrayList<>();
-        strings.add("Images");
-        strings.add("Images");
-        strings.add("Images");
-        strings.add("Menu");
-        strings.add("Images");
-        strings.add("Images");
-        strings.add("Images");
-        vpPager.setAdapter(new MemeCircularViewPagerAdapter(this, getSupportFragmentManager(), strings));
-        vpPager.setOnPageChangeListener(new CircularViewPagerHandler(vpPager));
+    SoundPlayer getSoundPlayer() {
+        return mSoundPlayer;
     }
 
-    public class MemeCircularViewPagerAdapter extends BaseCircularViewPagerAdapter<String> {
-        private final Context mContext;
-        private final SharedPreferences mPreferences;
+    private void setUpFullScreen() {
+        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
+        View root = findViewById(R.id.root);
+        // Keep the buttons clear of the navigation bar and the camera cutout.
+        ViewCompat.setOnApplyWindowInsetsListener(root, (view, windowInsets) -> {
+            Insets insets = windowInsets.getInsets(
+                    WindowInsetsCompat.Type.navigationBars()
+                            | WindowInsetsCompat.Type.displayCutout());
+            view.setPadding(insets.left, insets.top, insets.right, insets.bottom);
+            return WindowInsetsCompat.CONSUMED;
+        });
+        hideStatusBar();
+    }
 
-        public MemeCircularViewPagerAdapter(final Context context, final android.support.v4.app.FragmentManager fragmentManager, final List<String> strings) {
-            super(fragmentManager, strings);
-            mContext = context;
-            mPreferences = mContext.getSharedPreferences("com.fatboydevelopers.animalssounds", Context.MODE_PRIVATE);
+    private void hideStatusBar() {
+        WindowInsetsControllerCompat controller =
+                WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+        controller.setSystemBarsBehavior(
+                WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+        controller.hide(WindowInsetsCompat.Type.statusBars());
+    }
+
+    private void setUpViewPager() {
+        ViewPager2 pager = findViewById(R.id.vpPager);
+        pager.setAdapter(new CircularPagerAdapter(this));
+        // Start in the middle, on the first page of a cycle, so swiping works both ways.
+        if (pager.getCurrentItem() == 0) {
+            pager.setCurrentItem(CircularPagerAdapter.START_PAGE, false);
+        }
+        pager.getChildAt(0).setOverScrollMode(View.OVER_SCROLL_NEVER);
+    }
+
+    private void setUpDoubleBackToExit() {
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                long now = SystemClock.elapsedRealtime();
+                if (now - mFirstBackPress < DOUBLE_BACK_MILLIS) {
+                    finish();
+                }
+                mFirstBackPress = now;
+            }
+        });
+    }
+
+    /** Six pages of animals with the menu in the middle, repeating endlessly. */
+    private static class CircularPagerAdapter extends FragmentStateAdapter {
+
+        private static final int PAGES_PER_CYCLE = 7;
+        private static final int MENU_PAGE = 3;
+        private static final int CYCLES = 1000;
+        static final int START_PAGE = PAGES_PER_CYCLE * (CYCLES / 2);
+
+        CircularPagerAdapter(FragmentActivity activity) {
+            super(activity);
+        }
+
+        @NonNull
+        @Override
+        public Fragment createFragment(int position) {
+            if (position % PAGES_PER_CYCLE == MENU_PAGE) {
+                return new MenuFragment();
+            }
+            return new ImagesFragment();
         }
 
         @Override
-        protected android.support.v4.app.Fragment getFragmentForItem(final String str) {
-            if (str.equals("Menu"))
-                return MenuFragment.newInstance(EntryScreen.this, mPreferences);
-
-            return ImagesFragment.newInstance(EntryScreen.this, mPreferences);
+        public int getItemCount() {
+            return PAGES_PER_CYCLE * CYCLES;
         }
     }
 }

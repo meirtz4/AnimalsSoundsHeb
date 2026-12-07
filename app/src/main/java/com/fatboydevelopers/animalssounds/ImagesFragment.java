@@ -1,6 +1,5 @@
 package com.fatboydevelopers.animalssounds;
 
-import android.app.Activity;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -8,72 +7,65 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
-import java.util.Iterator;
 import java.util.List;
-import java.util.Random;
 
-public class ImagesFragment extends android.support.v4.app.Fragment{
+/** A page of six random animals. */
+public class ImagesFragment extends Fragment {
 
-    private static final String[] animalsStrings = {
-            "bird", "cat", "dog",  "owl", "lion", "peacock", "monkey", "parrot", "horse", "duck", "rooster", "goat", "sheep", "cow", "elephant"};
+    private static final int[] BUTTON_IDS = {
+            R.id.animal_button_top_left, R.id.animal_button_top_middle,
+            R.id.animal_button_top_right, R.id.animal_button_bottom_left,
+            R.id.animal_button_bottom_middle, R.id.animal_button_bottom_right};
 
+    private final List<Button> mButtons = new ArrayList<>();
+    private final List<Animal> mAnimals = new ArrayList<>(Arrays.asList(Animal.values()));
 
-	// NO IMAGE:
-    // NO SOUND: eagle,
+    // Held in a field because SharedPreferences only keeps a weak reference to its listeners.
+    private final SharedPreferences.OnSharedPreferenceChangeListener mPreferencesListener =
+            (preferences, key) -> showAnimalNames(preferences);
 
-    private static SharedPreferences mPreferences;
-    private ArrayList<String> animalsList;
-    private static Activity mActivity;
-
-
+    @Nullable
     @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        animalsList = new ArrayList<>();
-        for (String str : animalsStrings){
-            animalsList.add(str);
-        }
-    }
-
-    public static ImagesFragment newInstance(Activity activity, SharedPreferences preferences) {
-        mActivity = activity;
-        mPreferences = preferences;
-        ImagesFragment fragmentFirst = new ImagesFragment();
-        return fragmentFirst;
-    }
-
-    @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
+                             @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.images_layout, container, false);
-
-        long seed = System.nanoTime();
-        Collections.shuffle(animalsList, new Random(seed));
-        Iterator animalsIterator = animalsList.iterator();
-
-        Boolean enableAnimalsNames = mPreferences.getBoolean("ENABLE_ANIMALS_NAMES", false);
-
-        for (Button button : InitImageButtons(view)){
-            new Animal(GetRandomAnimal(animalsIterator), mActivity, button, enableAnimalsNames);
+        Collections.shuffle(mAnimals);
+        mButtons.clear();
+        for (int i = 0; i < BUTTON_IDS.length; i++) {
+            Button button = view.findViewById(BUTTON_IDS[i]);
+            Animal animal = mAnimals.get(i);
+            button.setBackgroundResource(animal.image);
+            button.setContentDescription(getString(animal.name));
+            button.setOnClickListener(v -> ((EntryScreen) requireActivity())
+                    .getSoundPlayer().play(requireContext(), animal.sound));
+            mButtons.add(button);
         }
+
+        SharedPreferences preferences = Preferences.get(requireContext());
+        preferences.registerOnSharedPreferenceChangeListener(mPreferencesListener);
+        showAnimalNames(preferences);
         return view;
     }
 
-    private String GetRandomAnimal(Iterator iter){
-        if (!iter.hasNext())
-            iter = animalsList.iterator();
-        return (String) iter.next();
+    @Override
+    public void onDestroyView() {
+        Preferences.get(requireContext())
+                .unregisterOnSharedPreferenceChangeListener(mPreferencesListener);
+        mButtons.clear();
+        super.onDestroyView();
     }
 
-    private List<Button> InitImageButtons(View view){
-        List<Button> buttons = new ArrayList<>();
-        buttons.add((Button) view.findViewById(R.id.animal_button_top_left));
-        buttons.add((Button) view.findViewById(R.id.animal_button_top_middle));
-        buttons.add((Button) view.findViewById(R.id.animal_button_top_right));
-        buttons.add((Button) view.findViewById(R.id.animal_button_bottom_left));
-        buttons.add((Button) view.findViewById(R.id.animal_button_bottom_middle));
-        buttons.add((Button) view.findViewById(R.id.animal_button_bottom_right));
-        return buttons;
+    private void showAnimalNames(SharedPreferences preferences) {
+        boolean enabled = preferences.getBoolean(Preferences.ENABLE_ANIMALS_NAMES, false);
+        for (int i = 0; i < mButtons.size(); i++) {
+            mButtons.get(i).setText(enabled ? getString(mAnimals.get(i).name) : "");
+        }
     }
 }
